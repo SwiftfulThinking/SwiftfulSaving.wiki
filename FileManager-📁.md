@@ -9,7 +9,7 @@ Then, create an `FMService`. The Service will perform all CRUD operations for a 
 
 ```swift
 let service = FMService(directory: directory, folderName: "images", folderLimitInMB: nil, cacheLimitInMB: nil)
-let service2 = FMService(directory: directory2, folderName: "random", folderLimitInMB: 20, cacheLimitInMB: 5)
+let service2 = FMService(directory: directory, folderName: "random", folderLimitInMB: 20, cacheLimitInMB: 5)
 ```
 
 In order to save an object to the FileManager, it must conform to `URLTransformable`, which requires the object to be transformed to Data and initialized from a URL.
@@ -39,3 +39,18 @@ UIImagePNG | ✅ | ✅
 Codable | ✅ | ✅ 
 URLMP3 | ✅ | ❎
 URLMP4 | ✅ | ❎
+
+
+Perform CRUD operations with 1 line of code:
+
+```swift
+let object = try await service.object(key: String) // read
+```
+```swift
+try await service.save(object: object, key: key) // write
+```
+```swift
+try await service.delete(key: key, ext: fileExtension) // delete
+```
+
+
