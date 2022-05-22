@@ -1,5 +1,3 @@
-## FileManager 📁
-
 First, create a `FMDirectory`. A directory is a parent folder within the FileManager. It will have child `FMServices`, which will be folders within the directory. An `FMDirectory` can have a limit, which will calculate against all files saved within the Directory and it's child Services. To maintain the limit, files will be deleted based on their last modified date with the least recently used files removed first.
 
 ```swift
